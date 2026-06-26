@@ -1,6 +1,13 @@
 # Changesets
 
-This repo uses Changesets for release management.
+This repo uses Changesets to manage the `firefly` app version and changelog.
+
+The project is currently a single private package, so Changesets is configured to:
+
+- create and consume changeset files under `.changeset/`
+- bump the root `package.json` version
+- generate/update `CHANGELOG.md`
+- avoid publishing or tagging private packages
 
 ## Common workflow
 
@@ -16,23 +23,16 @@ Apply pending version bumps and changelog updates:
 bun run version-packages
 ```
 
-Publish any released public packages:
+This updates `package.json` and `CHANGELOG.md`.
+
+## Publishing
+
+This app is marked as private in `package.json`, so it should not be published to npm.
+
+Do not run:
 
 ```bash
 bun run release
 ```
 
-## Current publishable package
-
-Changesets is intentionally configured for CLI-only publishing in this repo.
-
-- `@gitinspect/cli`
-
-All other workspace packages are ignored by Changesets for now, and the non-CLI workspace packages should remain private. If another package becomes publishable later, remove it from `.changeset/config.json` and update that package's manifest intentionally.
-
-For an extra manual verification step before publishing, you can still run:
-
-```bash
-cd apps/cli
-bun publish --dry-run
-```
+unless the package is intentionally converted into a publishable npm package later.

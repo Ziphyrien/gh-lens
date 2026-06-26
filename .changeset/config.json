@@ -7,16 +7,9 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": [
-    "extension",
-    "web",
-    "@gitinspect/auth",
-    "@gitinspect/config",
-    "@gitinspect/db",
-    "@gitinspect/env",
-    "@gitinspect/just-github",
-    "@gitinspect/pi",
-    "@gitinspect/shared",
-    "@gitinspect/ui"
-  ]
+  "privatePackages": {
+    "version": true,
+    "tag": false
+  },
+  "ignore": []
 }

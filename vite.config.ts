@@ -57,7 +57,8 @@ export default defineConfig({
     port: 3001,
   },
   staged: {
-    "*": ["vp lint", "vp fmt --write"],
+    "*.{js,jsx,ts,tsx,vue,svelte}": ["vp lint", "vp fmt --write"],
+    "*.{json,jsonc,md,mdx,css,html,yml,yaml}": "vp fmt --write",
   },
   fmt: {
     ignorePatterns: ["**/routeTree.gen.ts"],
